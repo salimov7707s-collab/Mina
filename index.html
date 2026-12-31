@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Новым годом, Мина! ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: radial-gradient(ellipse at bottom, #172b55 0%, #080d20 75%);
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 550px;
+    padding: 25px;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #ffe9a8;
+    text-shadow: 0 0 15px #ffc857;
+}
+
+.subtitle {
+    color: #d8e5ff;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+.tree {
+    font-size: 85px;
+    margin: 10px 0 20px;
+    animation: tree 2s infinite ease-in-out;
+}
+
+@keyframes tree {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+}
+
+.gift {
+    font-size: 100px;
+    cursor: pointer;
+    display: inline-block;
+    transition: transform .3s;
+    animation: gift 1.5s infinite;
+}
+
+.gift:hover {
+    transform: scale(1.15);
+}
+
+@keyframes gift {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.hint {
+    margin-top: 10px;
+    color: #cbdcff;
+    font-size: 14px;
+}
+
+.message {
+    display: none;
+    margin-top: 25px;
+    padding: 25px;
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    animation: appear .8s ease;
+    line-height: 1.7;
+}
+
+.message h2 {
+    color: #ffd6e7;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.message p {
+    font-size: 15px;
+    color: #fff;
+}
+
+.message button {
+    margin-top: 20px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 25px;
+    background: #ff5b91;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.message button:hover {
+    background: #ff3479;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    pointer-events: none;
+    z-index: 1;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: 25px; }
+    .tree { font-size: 65px; }
+    .gift { font-size: 80px; }
+    .message { padding: 18px; }
+    .message p { font-size: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+
+    <h1>С Новым 2027 годом! ✨</h1>
+
+    <div class="subtitle">
+        Для самого дорогого человека ❤️
+    </div>
+
+    <div class="tree">🎄</div>
+
+    <div class="gift" id="gift" onclick="openGift()">
+        🎁
+    </div>
+
+    <div class="hint" id="hint">
+        Нажми на подарок
+    </div>
+
+    <div class="message" id="message">
+
+        <h2>С Новым годом, Мина! ♥️</h2>
+
+        <p>
+            Этот год был хорошим только благодаря тебе.
+            Были неполадки у нас, были ссоры, были расставания.
+            Но мы снова вместе.
+            <br><br>
+
+            Я тебя очень сильно люблю и хочу, чтобы и впредь
+            у нас оставались такие же тёплые отношения.
+            <br><br>
+
+            За этот год ты подарила мне кучу эмоций, которых
+            я никогда раньше не испытывал и вряд ли испытал бы,
+            если бы тебя не было рядом.
+            <br><br>
+
+            Я тебя люблю и всегда буду рядом.
+            <br><br>
+
+            <strong>Твой Сальмонелла ❤️</strong>
+        </p>
+
+        <button onclick="celebrate()">
+            Запустить салют 🎆
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+function createSnow() {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (Math.random() * 12 + 8) + "px";
+    snow.style.opacity = Math.random();
+    snow.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    document.body.appendChild(snow);
+    setTimeout(() => { snow.remove(); }, 10000);
+}
+
+setInterval(createSnow, 180);
+
+function openGift() {
+    document.getElementById("gift").innerHTML = "🎊";
+    document.getElementById("hint").style.display = "none";
+    document.getElementById("message").style.display = "block";
+    celebrate();
+}
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function createFirework(x, y) {
+    const colors = ["#ff4d79", "#ffd166", "#7df9ff", "#ffffff", "#c77dff"];
+    for (let i = 0; i < 60; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5 + 2;
+        particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 100,
+            color: colors[Math.floor(Math.random() * colors.length)]
+        });
+    }
+}
+
+function animateFireworks() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.03;
+        p.life--;
+
+        ctx.globalAlpha = p.life / 100;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.life <= 0) {
+            particles.splice(i, 1);
+        }
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animateFireworks);
+}
+
+animateFireworks();
+
+function celebrate() {
+    createFirework(Math.random() * canvas.width, Math.random() * canvas.height * 0.6);
+    setTimeout(() => {
+        createFirework(Math.random() * canvas.width, Math.random() * canvas.height * 0.6);
+    }, 300);
+    setTimeout(() => {
+        createFirework(Math.random() * canvas.width, Math.random() * canvas.height * 0.6);
+    }, 600);
+}
+
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
