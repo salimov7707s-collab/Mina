@@ -29,37 +29,97 @@ body {
 .container {
     position: relative;
     z-index: 2;
-    width: 90%;
+    width: 92%;
     max-width: 550px;
-    padding: 25px;
+    padding: 20px;
 }
 
 h1 {
-    font-size: 32px;
-    margin-bottom: 15px;
+    font-size: 30px;
+    margin-bottom: 10px;
     color: #ffe9a8;
     text-shadow: 0 0 15px #ffc857;
 }
 
 .subtitle {
     color: #d8e5ff;
-    margin-bottom: 25px;
+    margin-bottom: 15px;
     font-size: 16px;
 }
 
-.tree {
-    font-size: 85px;
-    margin: 10px 0 20px;
-    animation: tree 2s infinite ease-in-out;
+.hug-scene {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 195px;
+    margin: 10px auto 20px;
+    width: 240px;
 }
 
-@keyframes tree {
-    0%, 100% { transform: rotate(-3deg); }
-    50% { transform: rotate(3deg); }
+.avatar {
+    width: 135px;
+    height: 185px;
+    object-fit: contain;
+    border-radius: 14px;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+}
+
+.avatar.girl {
+    position: relative;
+    z-index: 2;
+    margin-right: -38px;
+    transform: rotate(7deg) translateY(2px);
+    animation: hugLeft 3s infinite ease-in-out;
+}
+
+.avatar.boy {
+    position: relative;
+    z-index: 1;
+    margin-left: -38px;
+    transform: rotate(-7deg);
+    animation: hugRight 3s infinite ease-in-out;
+}
+
+.hug-scene.closer .avatar.girl {
+    margin-right: -48px;
+    transform: rotate(10deg) scale(1.04);
+}
+
+.hug-scene.closer .avatar.boy {
+    margin-left: -48px;
+    transform: rotate(-10deg) scale(1.04);
+}
+
+.hug-heart {
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 28px;
+    z-index: 3;
+    animation: heartFloat 1.5s infinite ease-in-out;
+    text-shadow: 0 0 12px rgba(255, 77, 121, 0.9);
+}
+
+@keyframes hugLeft {
+    0%, 100% { transform: rotate(6deg) translateY(2px); }
+    50% { transform: rotate(9deg) translateY(-2px); }
+}
+
+@keyframes hugRight {
+    0%, 100% { transform: rotate(-6deg) translateY(0); }
+    50% { transform: rotate(-9deg) translateY(-2px); }
+}
+
+@keyframes heartFloat {
+    0%, 100% { transform: translateX(-50%) scale(1) translateY(0); }
+    50% { transform: translateX(-50%) scale(1.25) translateY(-6px); }
 }
 
 .gift {
-    font-size: 100px;
+    font-size: 85px;
     cursor: pointer;
     display: inline-block;
     transition: transform .3s;
@@ -72,19 +132,19 @@ h1 {
 
 @keyframes gift {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
+    50% { transform: translateY(-10px); }
 }
 
 .hint {
-    margin-top: 10px;
+    margin-top: 8px;
     color: #cbdcff;
     font-size: 14px;
 }
 
 .message {
     display: none;
-    margin-top: 25px;
-    padding: 25px;
+    margin-top: 22px;
+    padding: 22px;
     background: rgba(255,255,255,.10);
     border: 1px solid rgba(255,255,255,.25);
     border-radius: 20px;
@@ -96,7 +156,7 @@ h1 {
 .message h2 {
     color: #ffd6e7;
     margin-bottom: 15px;
-    font-size: 24px;
+    font-size: 23px;
 }
 
 .message p {
@@ -153,9 +213,12 @@ h1 {
 }
 
 @media (max-width: 480px) {
-    h1 { font-size: 25px; }
-    .tree { font-size: 65px; }
-    .gift { font-size: 80px; }
+    h1 { font-size: 24px; }
+    .hug-scene { height: 170px; width: 210px; }
+    .avatar { width: 118px; height: 162px; }
+    .avatar.girl { margin-right: -32px; }
+    .avatar.boy { margin-left: -32px; }
+    .gift { font-size: 75px; }
     .message { padding: 18px; }
     .message p { font-size: 14px; }
 }
@@ -174,7 +237,11 @@ h1 {
         Для самого дорогого человека ❤️
     </div>
 
-    <div class="tree">🎄</div>
+    <div class="hug-scene" id="hugScene">
+        <div class="hug-heart">💖</div>
+        <img src="IMG_8241.jpeg" alt="Мина" class="avatar girl">
+        <img src="IMG_8243.png" alt="Сальмонелла" class="avatar boy">
+    </div>
 
     <div class="gift" id="gift" onclick="openGift()">
         🎁
@@ -236,6 +303,7 @@ function openGift() {
     document.getElementById("gift").innerHTML = "🎊";
     document.getElementById("hint").style.display = "none";
     document.getElementById("message").style.display = "block";
+    document.getElementById("hugScene").classList.add("closer");
     celebrate();
 }
 
